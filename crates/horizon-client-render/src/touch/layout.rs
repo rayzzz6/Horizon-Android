@@ -712,7 +712,7 @@ impl Settings {
         let mut s: Self = std::fs::read(path)
             .ok()
             .and_then(|b| serde_json::from_slice(&b).ok())
-            .unwrap_or_default();
+            .unwrap_or_else(Self::default_goycontrol);
         s.sanitize();
         if s.control_style == ControlStyle::GoyControl && s.custom_buttons.is_empty() {
             s.custom_buttons = Self::default_goy_buttons();
@@ -1699,7 +1699,7 @@ impl Settings {
         vec![
             // Left combat & menu interaction triggers above joystick (visible in game AND menu)
             make(
-                "PRI",
+                "ATK",
                 "key.mouse.left",
                 "",
                 0.11,
@@ -1714,7 +1714,7 @@ impl Settings {
                 true,
             ),
             make(
-                "SEC",
+                "USE",
                 "key.mouse.right",
                 "",
                 0.26,
