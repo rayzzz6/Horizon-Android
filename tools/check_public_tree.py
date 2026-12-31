@@ -16,6 +16,8 @@ ANDROID_NATIVE_MODS_BRIDGE = "packaging/android/java/dev/horizon/android/NativeM
 ANDROID_UPDATE_PROVIDER_BRIDGE = "packaging/android/java/dev/horizon/android/UpdateApkProvider.java"
 
 
+ORIGINAL_JDK_TOOLS.add("packaging/android/java/dev/horizon/android/VoidActivity.java")
+
 def prohibited(path):
     parsed = PurePosixPath(path)
     if parsed.name.lower() in {"local.properties", "control.json", "android-launch.json", "horizon-touch.json", "engine-data.zip", "horizon-resources.json"}:
